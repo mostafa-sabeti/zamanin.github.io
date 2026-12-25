@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ضمانین | افزونه بیمه کالا برای ووکامرس</title>
+<style>
+@font-face {
+    font-family: "IRANSansX";
+    src: url("fonts/IRANSansX.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+button {
+    font: inherit;
+}
+
+:root{--navy:#062f46;--blue:#087fa3;--teal:#00cdbb;--aqua:#62eee0;--ink:#102b3a;--muted:#647987;--paper:#f4f9fa;--line:#dce9eb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"IRANSansX",Tahoma,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.9}a{text-decoration:none;color:inherit}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.top{background:#04283b;color:#c9eeee;font-size:13px;padding:7px 0}header{background:#fff;border-bottom:1px solid #e5eeee;position:sticky;top:0;z-index:3}nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:24px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:10px}.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,var(--teal),var(--blue));display:grid;place-items:center;color:white;font-size:24px}.links{display:flex;gap:24px;color:#58707d;font-size:14px}.btn{display:inline-block;background:var(--teal);color:#033b48;padding:11px 20px;border-radius:11px;font-weight:bold}
+.hero{background:radial-gradient(circle at 10% 20%,#087b8b,transparent 32%),linear-gradient(120deg,#052d45,#07566d 65%,#087b82);color:#fff;padding:70px 0;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:45px;align-items:center}.tag{color:#a8fff3;border:1px solid #83f6e655;border-radius:30px;padding:5px 12px;font-size:13px}h1{font-size:clamp(36px,5vw,58px);line-height:1.4;margin:20px 0 12px}h1 span{color:#55f0dc}.hero p{font-size:17px;color:#d5eef0}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}.outline{border:1px solid #9dece766;padding:10px 18px;border-radius:11px}.device{background:linear-gradient(145deg,#eaf5f8,#8caeb9);padding:12px;border-radius:20px;box-shadow:0 25px 55px #001d2e88;transform:rotate(-2deg)}.screen{background:#f8fbfc;color:#173747;border-radius:12px;padding:18px;text-align: center}.screenhead{background:#eaf2f5;padding:9px;border-radius:7px;font-size:12px}.product{display:flex;gap:15px;align-items:center;margin:20px 0}.pic{background:#e4eff2;border-radius:12px;width:105px;height:105px;display:grid;place-items:center;font-size:48px}.product h3{margin:0}.product small{color:#71848c}.insurance{background:#effdfb;border:1px solid #a9e2dc;border-radius:12px;padding:12px}.insurance strong{color:#087d78}.plan{display:flex;justify-content:space-between;background:#fff;border:1px solid #d8e8e8;border-radius:8px;padding:7px 10px;margin-top:7px;font-size:12px}
+section.content{padding:75px 0}.heading{text-align:center;max-width:700px;margin:0 auto 38px}.kicker{color:#079c91;font-size:13px;font-weight:bold}h2{font-size:clamp(27px,3vw,39px);color:var(--navy);margin:7px 0}.heading p,.muted{color:var(--muted)}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 10px 28px #0c405008}.ico{width:48px;height:48px;border-radius:14px;background:#e3fbf8;color:#008f88;display:grid;place-items:center;font-size:25px}.card h3{color:var(--navy);margin:13px 0 5px}.card p{font-size:14px;color:var(--muted);margin:0}.how{background:#eaf4f5}.step{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}.num{font-size:26px;color:#00ad9f;font-weight:900}.step h3{margin:4px 0;color:var(--navy)}.step p{font-size:14px;color:var(--muted);margin:0}.showcase{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.mock{background:linear-gradient(145deg,#073b56,#087c85);border-radius:22px;padding:28px;text-align: center}.mock img{border-radius: 15px}.panel{background:#f8fbfc;border-radius:13px;padding:18px;color:#183747}.choice{background:#effbf9;border:1px solid #bce5e0;border-radius:9px;padding:10px;margin-top:9px;font-size:13px}.choice b{float:left;color:#008e85}.checks{padding:0;list-style:none}.checks li{margin:8px 0}.checks li:before{content:"✓";color:#00a99b;margin-left:8px;font-weight:bold}.cta{background:linear-gradient(110deg,#062f48,#087c83);color:#fff;text-align:center;padding:55px 0}.cta h2{color:#fff}.cta p{color:#d1e9e9;max-width:650px;margin:10px auto 22px}footer{background:#04283b;color:#b6d1d7;padding:22px 0;font-size:13px}footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.links{display:none}.hero-grid,.showcase{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.hero{padding:48px 0}.device{max-width:520px;margin:auto}}@media(max-width:520px){.container{width:calc(100% - 28px)}.grid3{grid-template-columns:1fr}.content{padding:55px 0}.hero p{font-size:15px}nav{height:64px}.brand{font-size:20px}}
+	
+	/* اسلایدر تصاویر */
+.product-gallery {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #eaf2f4;
+    aspect-ratio: 16 / 10;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+.gallery-prev,
+.gallery-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    color: white;
+    background: #063b5b;
+}
+
+.gallery-prev { right: 10px; }
+.gallery-next { left: 10px; }
+
+/* نقط های زیر اسلایدر */
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.gallery-dots button {
+    width: 9px;
+    height: 9px;
+    border: 0;
+    border-radius: 20px;
+    background: #bdcdd2;
+    cursor: pointer;
+}
+
+.gallery-dots button.active {
+    width: 24px;
+    background: #00cdbb;
+}
+
+/* نمایش بزرگ تصویر */
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 20, 32, .94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.image-lightbox.active {
+    display: flex;
+}
+
+.image-lightbox img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    max-width: 85%;
+    max-height: 80vh;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform .2s ease;
+    cursor: zoom-in;
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+}
+
+.image-lightbox.is-zoomed img {
+    cursor: grab;
+}
+
+.image-lightbox.is-dragging img {
+    cursor: grabbing;
+    transition: none;
+}
+
+.lightbox-close {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    background: #00cdbb;
+    color: #063b5b;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+}
+
+.lightbox-prev { right: 20px; }
+.lightbox-next { left: 20px; }
+
+.zoom-controls {
+    position: absolute;
+    z-index: 2;
+    bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.zoom-controls button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #00cdbb;
+    color: #063b5b;
+}
+	
+</style>
+	<script>
+	function imageGallery(args, alts) {
+		const script = document.currentScript;
+		const container = script.closest('.mock');
+
+		if (!container) return;
+
+		if (!Array.isArray(args) || !Array.isArray(alts) ||
+			args.length === 0 || args.length !== alts.length) {
+			console.error('Invalid gallery data');
+			return;
+		}
+
+		const gallery = document.createElement('div');
+		gallery.className = 'product-gallery';
+
+		// ذخیره اطلاعات برای استفاده در اسلایدر
+		gallery.dataset.images = JSON.stringify(args);
+		gallery.dataset.alts = JSON.stringify(alts);
+
+		const prev = document.createElement('button');
+		prev.className = 'gallery-prev';
+		prev.type = 'button';
+		prev.textContent = '❮';
+		prev.setAttribute('aria-label', 'تصویر قبلی');
+
+		const img = document.createElement('img');
+		img.className = 'gallery-image';
+		img.src = args[0];
+		img.alt = alts[0];
+
+		const next = document.createElement('button');
+		next.className = 'gallery-next';
+		next.type = 'button';
+		next.textContent = '❯';
+		next.setAttribute('aria-label', 'تصویر بعدی');
+
+		gallery.append(prev, img, next);
+
+		const dots = document.createElement('div');
+		dots.className = 'gallery-dots';
+
+		container.append(gallery, dots);
+	}
+		
+	document.addEventListener("DOMContentLoaded", function () {
+
+		const galleries = document.querySelectorAll(".product-gallery");
+		const lightbox = document.getElementById("imageLightbox");
+		const lightboxImage = document.getElementById("lightboxImage");
+
+		let currentGallery = null;
+		let currentIndex = 0;
+		let zoom = 1;
+		let panX = 0;
+		let panY = 0;
+		let dragState = null;
+		let suppressNextClick = false;
+		lightboxImage.draggable = false;
+
+		// را اندازی اسلایدرها
+		galleries.forEach(gallery => {
+
+			const images = JSON.parse(gallery.dataset.images);
+			const alts = JSON.parse(gallery.dataset.alts);
+			const image = gallery.querySelector(".gallery-image");
+			const dotsContainer = gallery.parentElement.querySelector(".gallery-dots");
+
+			let index = 0;
+
+			function showSlide(i) {
+				index = (i + images.length) % images.length;
+				image.src = images[index];
+				image.alt = alts[index];
+				dotsContainer.innerHTML = "";
+
+				images.forEach((src, dotIndex) => {
+					const dot = document.createElement("button");
+					dot.innerHTML = "&nbsp;";
+					if (dotIndex === index) {
+						dot.classList.add("active");
+					}
+
+					dot.addEventListener("click", () => showSlide(dotIndex));
+					dotsContainer.appendChild(dot);
+				});
+			}
+
+			gallery.querySelector(".gallery-prev")
+				.addEventListener("click", () => showSlide(index + 1));
+
+			gallery.querySelector(".gallery-next")
+				.addEventListener("click", () => showSlide(index - 1));
+
+			image.addEventListener("click", () => {
+				currentGallery = images;
+				currentIndex = index;
+				openLightbox();
+			});
+
+			showSlide(0);
+		});
+
+		// باز کردن تصویر بزرگ
+		function openLightbox() {
+			lightboxImage.src = currentGallery[currentIndex];
+			zoom = 1;
+			panX = 0;
+			panY = 0;
+			dragState = null;
+			lightbox.classList.add("active");
+			updateZoom();
+			document.body.style.overflow = "hidden";
+		}
+
+		// بستن تصویر
+		function closeLightbox() {
+			lightbox.classList.remove("active");
+			document.body.style.overflow = "";
+		}
+
+		lightbox.querySelector(".lightbox-close")
+			.addEventListener("click", closeLightbox);
+
+		// جاب جایی تصاویر در پنجره بزرگ
+		function changeLightboxImage(step) {
+			currentIndex = (currentIndex + step + currentGallery.length)
+				% currentGallery.length;
+
+			openLightbox();
+		}
+
+		lightbox.querySelector(".lightbox-prev")
+			.addEventListener("click", () => changeLightboxImage(1));
+
+		lightbox.querySelector(".lightbox-next")
+			.addEventListener("click", () => changeLightboxImage(-1));
+
+		// زوم
+		function constrainPan() {
+			if (zoom <= 1) {
+				panX = 0;
+				panY = 0;
+				return;
+			}
+
+			const lightboxStyle = window.getComputedStyle(lightbox);
+			const horizontalPadding = (parseFloat(lightboxStyle.paddingLeft) || 0)
+				+ (parseFloat(lightboxStyle.paddingRight) || 0);
+			const verticalPadding = (parseFloat(lightboxStyle.paddingTop) || 0)
+				+ (parseFloat(lightboxStyle.paddingBottom) || 0);
+			const availableWidth = Math.max(0, lightbox.clientWidth - horizontalPadding);
+			const availableHeight = Math.max(0, lightbox.clientHeight - verticalPadding);
+			const maxPanX = Math.max(0, (lightboxImage.offsetWidth * zoom - availableWidth) / 2);
+			const maxPanY = Math.max(0, (lightboxImage.offsetHeight * zoom - availableHeight) / 2);
+
+			panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+			panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+		}
+
+		function updateZoom() {
+			constrainPan();
+			lightboxImage.style.transform = "translate3d(" + panX + "px, " + panY + "px, 0) scale(" + zoom + ")";
+			lightbox.classList.toggle("is-zoomed", zoom > 1);
+		}
+
+		lightboxImage.addEventListener("load", updateZoom);
+		window.addEventListener("resize", updateZoom);
+
+		lightboxImage.addEventListener("pointerdown", event => {
+			if (zoom <= 1 || (event.pointerType === "mouse" && event.button !== 0)) {
+				return;
+			}
+
+			dragState = {
+				pointerId: event.pointerId,
+				startX: event.clientX,
+				startY: event.clientY,
+				startPanX: panX,
+				startPanY: panY,
+				moved: false
+			};
+			lightboxImage.setPointerCapture(event.pointerId);
+		});
+
+		lightboxImage.addEventListener("pointermove", event => {
+			if (!dragState || event.pointerId !== dragState.pointerId) {
+				return;
+			}
+
+			const deltaX = event.clientX - dragState.startX;
+			const deltaY = event.clientY - dragState.startY;
+			if (!dragState.moved && Math.hypot(deltaX, deltaY) < 4) {
+				return;
+			}
+
+			dragState.moved = true;
+			panX = dragState.startPanX + deltaX;
+			panY = dragState.startPanY + deltaY;
+			updateZoom();
+			lightbox.classList.add("is-dragging");
+			event.preventDefault();
+		});
+
+		function finishPan(event, allowClickSuppression) {
+			if (!dragState || event.pointerId !== dragState.pointerId) {
+				return;
+			}
+
+			if (dragState.moved && allowClickSuppression) {
+				suppressNextClick = true;
+			}
+			dragState = null;
+			lightbox.classList.remove("is-dragging");
+
+			if (lightboxImage.hasPointerCapture(event.pointerId)) {
+				lightboxImage.releasePointerCapture(event.pointerId);
+			}
+		}
+
+		lightboxImage.addEventListener("pointerup", event => finishPan(event, true));
+		lightboxImage.addEventListener("pointercancel", event => finishPan(event, false));
+
+		document.getElementById("zoomIn").addEventListener("click", () => {
+			zoom = Math.min(3, zoom + 0.25);
+			updateZoom();
+		});
+
+		document.getElementById("zoomOut").addEventListener("click", () => {
+			zoom = Math.max(0.5, zoom - 0.25);
+			updateZoom();
+		});
+
+		document.getElementById("zoomReset").addEventListener("click", () => {
+			zoom = 1;
+			updateZoom();
+		});
+
+		// کلیک روی خود تصویر برای زوم
+		lightboxImage.addEventListener("click", event => {
+			if (suppressNextClick) {
+				suppressNextClick = false;
+				event.preventDefault();
+				return;
+			}
+
+			zoom = zoom === 1 ? 2 : 1;
+			updateZoom();
+		});
+
+		// بستن با کلیک روی فضای بیرونی
+		lightbox.addEventListener("click", event => {
+			if (event.target === lightbox) {
+				closeLightbox();
+			}
+		});
+
+		// بستن با Escape
+		document.addEventListener("keydown", event => {
+			if (event.key === "Escape") closeLightbox();
+		});
+
+	});
+	</script>
+	</head>
+<body>
+<main>
+<section class="hero"><div class="container hero-grid"><div><span class="tag">افزونه بیمه کالا برای ووکامرس</span><h1>با <span>ضمانین</span>، انتخاب بیمه را به تجربه خرید اضافه کنید.</h1><p>طرح های بیمه کالا را تعریف کنید، شرایط نمایش آن ها را مدیریت کنید و به مشتری اجازه دهید هنگام خرید، پوشش مناسب محصول را انتخاب کند.</p><div class="actions"><a class="btn" href="#features">مشاهده امکانات</a><a class="outline" href="#how">نحوه عملکرد افزونه</a></div></div>
+<div class="device"><div class="screen">
+	<img src="icon-transparent.png" style="max-width: 320px" />
+	</div></div></div></section>
+<section class="content" id="features"><div class="container"><div class="heading"><span class="kicker">امکانات ضمانین</span><h2>مدیریت بیمه کالا، در کنار فرایند خرید</h2><p>ابزارهایی برای تعریف طرح ها و نمایش انتخاب بیمه در صفحه محصول؛ بدون پیچیده کردن تجربه خرید.</p></div><div class="grid3">
+<article class="card"><div class="ico">▤</div><h3>تعریف طرح های بیمه</h3><p>طرح های موردنظر فروشگاه را تعریف و اطلاعات و شرایط هر طرح را مدیریت کنید.</p></article>
+<article class="card"><div class="ico">♢</div><h3>مدیریت شرایط نمایش</h3><p>مشخص کنید طرح های بیمه تحت چه شرایطی به مشتری نمایش داده شوند.</p></article>
+<article class="card"><div class="ico">🛒</div><h3>انتخاب بیمه هنگام خرید</h3><p>مشتری می تواند گزینه های بیمه قابل نمایش را در صفحه محصول بررسی و انتخاب کند.</p></article>
+</div></div></section>
+<section class="content how" id="how"><div class="container"><div class="heading"><span class="kicker">فرایند کار</span><h2>شروع کار با ضمانین ساده است</h2><p>از تنظیمات فروشگاه تا انتخاب پوشش توسط مشتری، مسیر در سه گام قابل توضیح است.</p></div><div class="grid3">
+<article class="step"><div class="num">۰۱</div><h3>طرح بیمه را تعریف کنید</h3><p>اطلاعات و گزینه های بیمه موردنظر خود را در پنل مدیریت وارد کنید.</p></article>
+<article class="step"><div class="num">۰۲</div><h3>شرایط نمایش را تنظیم کنید</h3><p>مشخص کنید گزینه های بیمه در چه شرایطی به خریدار نمایش داده شوند.</p></article>
+<article class="step"><div class="num">۰۳</div><h3>انتخاب را به مشتری بسپارید</h3><p>مشتری در صفحه محصول، گزینه های در دسترس را مشاهده و انتخاب می کند.</p></article>
+</div></div></section>
+
+
+
+<section class="content" id="preview"><div class="container showcase"><div>
+	<h2>
+	تعریف طرح های بیمه در پنل مدیریت
+	</h2>
+	
+	<p class="muted">
+	امکانات فیلتر گذاری کامل جهت نمایش طرح های بیمه در جزییات محصول 
+	</p><ul class="checks"><li>امکان تعیین نوع قیمت گذاری طرح بیمه بصورت ثابت یا درصدی از قیمت محصول</li><li>امکان تعیین تخفیف برای طرح بیمه</li><li>امکان دریافت اطلاعات تکمیلی کاربر مانند کدملی یا کد محصول / IMEI هنگام ثبت و دریافت سفارش</li><li>فیلترگذاری نمایش براساس دسته بندی محصولات</li><li>فیلترگذاری نمایش براساس حداقل و یا حداکثر قیمت</li><li>امکان اضافه کردن یا مسثنا کردن یک یا چند محصول از فیلتر تعیین شده</li><li>امکان انتخاب طرح های تعریف شده در زمان ثبت محصول نیز وجود دارد</li></ul></div>
+	
+	<div class="mock">
+		
+		<script>
+			imageGallery(['img/2-bime.png','img/h2.png','img/h3.png','img/h4.png','img/h6.png','img/h5.png','img/h7.png']
+					   , ['لیست بیمه های تعریف شده', 'ایجاد طرح بیمه جدید','عنوان و توضیحات بیمه','روش محاسبه قیمت گذاری بیمه','جزییات قیمت','قوانین نمایش پوشش بیمه','اطلاعات خریدار بیمه']);
+		</script>
+	</div>
+	</div>
+</section>
+	
+		
+	
+	
+<section class="content" id="preview"><div class="container showcase">
+	<div class="mock">
+	
+		<script>
+			imageGallery(['img/h8.png'
+						  ,'img/7-product-show-1.png'
+						  ,'img/9-modal-view.png'
+						  ,'img/10-view-type-2.png'
+						  ,'img/11-expanded.png'
+						  ,'img/12-view-type-3.png'
+						  ,'img/13-view-type-4.png'
+						  ,'img/14-modal-view-2.png']
+						 , ['تنظیمات نمایش طرح های بیمه'
+						   ,'نمایش کارت فروشگاهی مدرن'
+						   ,'نمایش جزییات و توضیحات طرح بیمه'
+						   ,'نمایش آکاردئون'
+						   ,'نمایش توضیحات طرح بیمه در نمایش آکاردئون'
+						   ,'نمایش ردیف ساده'
+						   ,'نمایش پنجره بازشو'
+						   ,'نمایش مودال توضیحات طرح بیمه در حالت پنجره بازشو']);
+		</script>
+	</div>
+	<div>
+	
+	<h2>امکان تنظیم مکان و ظاهر نمایش </h2><p class="muted">
+	  تنظیمات مورد نیاز نمایش ظاهری و مکان نمایش طرح های بیمه در صفحه جزییات بیمه متناسب با نیاز شما
+	</p><ul class="checks"><li>نحوه چیدمان شامل کارت فروشگاهی مدرن/ کارت اکاردئونی / ردیف ساده با کلید انتخاب /پنجره باز شو (Modal/Popup)</li><li>تنظیم حالت نمایش شامل خودکار(هوک ووکامرس)/دستی(شورت کد/ابزارک المنتور)/قالب المنتور (طراحی بصری)</li><li>تنظیم موقعیت نمایش </li></ul></div>
+	
+	</div></section>
+	
+	
+<section class="content" id="preview"><div class="container showcase">
+	
+	<div>
+	
+	<h2>امکان طراحی با المنتور </h2><p class="muted">
+	  درصورتیکه مایل به طراحی باکس انتخاب طرح بیمه به شکل مدنظر خود هستید میتوانید با المنتور طرح خود را انجام داده و از آن استفاده نمایید
+	</p><ul class="checks"><li>دسترسی به ابزارهای لازم برای طرای باکس انتخاب طرح بیمه در المنتور</li><li>امکان انتخاب طراحی انجام شده در تنظیمات عمومی</li><li>امکان استفاده از طرح المنتور در بخش های دیگر سایت  </li></ul></div>
+	
+	<div class="mock">
+	
+		<script>
+			imageGallery(['img/h22.png'
+						  ,'img/18-elementor-tools.png'
+						  ,'img/19-elemntor-design.png'
+						  ,'img/20-elementor-view.png'
+						  ]
+						 , ['تنظیمات انتخاب طرح المنتور'
+						   ,'ابزارک های المنتور'
+						   ,'طراحی المنتور'
+						   ,'نمایش نمونه طراحی شده با المنتور در جزییات محصول'
+						   ]);
+		</script>
+	</div>
+	
+	</div></section>
+	
+	
+<section class="content" id="preview"><div class="container showcase">
+	<div class="mock">
+		<script>
+			imageGallery(['img/h23.png'], ['لیست بیمه های تعریف شده']);
+		</script>
+	</div>
+	<div>
+	
+	<h2>استایل دهی </h2><p class="muted">
+	  امکان انتخاب رنگ  و عناوین جهت تنظیم نمایش طرح های بیمه
+	</p><ul class="checks"><li>انتخاب رنگ اصلی و پس زمینه</li><li>امکان انتخاب آیکن و عناوین متنی مرتبط</li></ul></div>
+	
+	</div></section>
+	
+	
+	
+<section class="content" id="preview"><div class="container showcase">
+	
+	<div>
+	
+	<h2>امنیت </h2><p class="muted">
+	  کدگذاری اطلاعات حساس دریافت شده از مشتریان از جمله کدملی و کد محصول
+	</p><ul class="checks"><li>کدگذاری اطلاعات حساس مشتری</li><li>امکان تغییر کلید رمزنگاری بدون از دست رفتن اطلاعات قبلی</li></ul></div>
+
+<div class="mock">
+		<script>
+			imageGallery(['img/h10.png'], ['رمزنگاری اطلاعات حساس مشتری']);
+		</script>
+	</div>
+	
+	</div>
+
+</section>
+	
+	
+	
+<section class="content" id="preview"><div class="container showcase">
+	
+	<div class="mock">
+	
+		<script>
+			imageGallery(['img/22-minicart.png'
+						  ,'img/23-cart.png'
+						  ,'img/24-checkout.png'
+						  ,'img/25-order-details.png'
+						  ,'img/26-admin-order.png'
+						  ]
+						 , ['نمایش طرح بیمه در مینی کارت'
+						   ,'نمایش طرح بیمه در سبد خرید'
+						   ,'نمایش طرح بیمه در تسویه حساب'
+						   ,'نمایش طرح بیمه در جزییات سفارش'
+						   ,'نمایش طرح بیمه در پنل ادمین'
+						   ]);
+		</script>
+		
+	</div>
+	<div>
+	
+	<h2>مراحل انتخاب و ثبت طرح بیمه </h2><p class="muted">
+	  نمایش طرح بیمه انتخاب شده در مینی کارت و سبد خرید تا مرحله تسویه حساب و مدیریت سفارش خرید
+	</p><ul class="checks"><li>نمایش طرح بیمه انتخاب شده در مینی کارت</li><li>نمایش طرح بیمه انتخاب شده در سبد خرید و مدیریت قیمت نهایی</li><li>نمایش طرح بیمه انتخاب شده در مرحله تسویه حساب</li><li>نمایش طرح بیمه انتخاب شده در جزییات سفارش</li><li>نمایش طرح بیمه انتخاب شده و اطلاعات تکمیلی در پنل ادمین</li></ul></div>
+	
+	</div></section>
+	
+	
+<section class="cta"><div class="container"><h2>تجربه خرید فروشگاهتان را کامل تر کنید</h2><p>با ضمانین، امکان معرفی و انتخاب طرح های بیمه کالا را به فرایند خرید ووکامرس اضافه کنید.</p><a class="btn" href="#features">آشنایی بیشتر با ضمانین</a></div></section>
+</main>
+	
+<!-- پنجره نمایش بزرگ تصویر -->
+<div class="image-lightbox" id="imageLightbox">
+    <button class="lightbox-close">×</button>
+    <button class="lightbox-prev">❮</button>
+    <img id="lightboxImage" src="" alt="نمایش بزرگ تصویر">
+    <button class="lightbox-next">❯</button>
+
+    <div class="zoom-controls">
+        <button id="zoomIn">+</button>
+        <button id="zoomOut">−</button>
+        <button id="zoomReset">بازنشانی زوم</button>
+    </div>
+</div>
+	
+</body></html>
+
